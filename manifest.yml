@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/40a5ae25-ce42-4d46-8341-16fb695eb862
+  id: ari:cloud:ecosystem::app/b5aa33f2-eee7-4ca1-ad1d-2e58f3cc303c
   runtime:
     name: nodejs24.x
   rovo:
@@ -63,7 +63,8 @@ modules:
           - key: accepted
             statusCode: 202
             contentType: application/json
-            body: '{"status":"accepted","message":"Run part accepted. Triage runs asynchronously, usually within 30 seconds."}'
+            body: '{"status":"accepted","message":"Run part accepted. Triage runs
+              asynchronously, usually within 30 seconds."}'
           - key: invalid-json
             statusCode: 400
             contentType: application/json
@@ -71,7 +72,9 @@ modules:
           - key: invalid-schema
             statusCode: 400
             contentType: application/json
-            body: '{"status":"rejected","error":"Payload does not match the ShipProof ingest schema (schemaVersion 1). Use ci/shipproof-upload.mjs or see ci/README.md. Details are in the app logs."}'
+            body: '{"status":"rejected","error":"Payload does not match the ShipProof ingest
+              schema (schemaVersion 1). Use ci/shipproof-upload.mjs or see
+              ci/README.md. Details are in the app logs."}'
           - key: unauthorized
             statusCode: 401
             contentType: application/json
@@ -83,11 +86,13 @@ modules:
           - key: too-large
             statusCode: 413
             contentType: application/json
-            body: '{"status":"rejected","error":"Payload over 200 KB. Split it into parts (the uploader does this)."}'
+            body: '{"status":"rejected","error":"Payload over 200 KB. Split it into parts
+              (the uploader does this)."}'
           - key: server-error
             statusCode: 500
             contentType: application/json
-            body: '{"status":"error","error":"ShipProof could not accept the run. Retry later."}'
+            body: '{"status":"error","error":"ShipProof could not accept the run. Retry
+              later."}'
 
   consumer:
     - key: triage-consumer
@@ -247,8 +252,8 @@ modules:
       actionVerb: CREATE
       description: Creates a Jira Bug with the cluster's evidence (step, error,
         frequency, builds, stories), labels it with the signature and links it
-        to the stories, or links an existing bug with that label. Only after
-        the user confirms.
+        to the stories, or links an existing bug with that label. Only after the
+        user confirms.
       inputs:
         projectKey:
           title: Project key
