@@ -19,15 +19,15 @@ Every automation team starts the day the same way: the nightly run is red and so
 
 | | |
 |---|---|
-| Unit, contract, pipeline and manifest tests | **109 passing** (`npm test`) |
-| Coverage of `src/services` + `src/ingest` | **97.9 % lines** (gate: 90 %) |
+| Unit, contract, pipeline and manifest tests | **113 passing** (`npm test`) |
+| Coverage of `src/services` + `src/ingest` | **97.4 % lines** (gate: 90 %) |
 | Classifier, labelled corpus (153 real-world messages: Selenium, Playwright, Cypress, RestAssured, JUnit/TestNG/AssertJ/Hamcrest, Jest/Mocha, Cucumber, CI infra) | **100 %** (gate: 90 %). The rules were tuned on this set, so treat it as a regression gate, not a real-world estimate. |
 | Classifier, **hold-out** set (32 messages written after tuning, never used to tune) | **75 % correct, 0 % wrong**: every miss falls into ❓ Unclassified (pytest, Karate, WebdriverIO phrasings), none into a wrong category. |
 | Demo pipeline test | 5 nights → 275 results → night 5: 24 failures in 6 clusters (2 🐞, 2 🔧, 1 🌩, 1 🎲); release 2.4.0 readiness 82 / confidence 57 % → **At risk**, after the env-fixed rerun 82 / 78 % → **Ready** |
 
 ## Try it in 3 minutes (judges)
 
-1. Install ShipProof from the installation link on your Jira Cloud site.
+1. Install ShipProof from the installation link on your Jira Cloud site. **The Rovo agent (step 6) needs a site with Rovo**: new Free-plan sites don't have it, but everything else works there.
 2. Jira → **Settings → Apps → Manage apps → ShipProof settings** (if the page stays blank on the very first open of a new install, reload it once) → *Demo workspace* → pick an (ideally empty) project → **Load demo workspace**. It creates 8 stories, 2 bugs and fix version **2.4.0** as you, then ingests 5 nightly runs through the same queue CI uses. Wait for "Runs triaged: 5/5" (~30 s).
 3. Open the project's **ShipProof** page. Jira doesn't always show app pages in a project's tabs: if there's no **ShipProof** tab, click **+** at the end of the tabs → **Apps → ShipProof → Add to navigation**. On some sites (e.g. new Free-plan sites) that menu has no Apps section: open `https://<your-site>.atlassian.net/jira/software/projects/<KEY>/apps/` followed by the app path from **Settings → Apps → Manage apps → ShipProof settings** (the same two ids), and the tab appears after the first visit. The page has two tabs:
    - **Triage board**: 24 failures → 6 clusters. The checkout 🐞 cluster is already linked to the demo bug through its signature label; the wishlist 🐞 cluster is untracked → **Create bug** (evidence-filled bug, linked to the story). Maintenance clusters offer **Create task**; any cluster can be **reclassified**, and future failures with that signature inherit it.
@@ -57,6 +57,8 @@ A site admin enables external exposure in *Atlassian Administration → Apps →
 
 ## How it works
 
+![ShipProof architecture](docs/architecture.png)
+
 ```
 CI (Jenkins / ADO / GH Actions)
   └─ shipproof-upload.mjs ── POST ──► webtrigger: ingest (validate, token check, store raw part, enqueue; < 3 s)
@@ -85,7 +87,7 @@ CI (Jenkins / ADO / GH Actions)
 
 ```bash
 npm install
-npm test            # vitest: 109 tests incl. classifier corpus gate
+npm test            # vitest: 113 tests incl. classifier corpus gate
 npm run typecheck
 npm run demo:generate PROJ   # demo/runs/*.json for curl / uploader tests
 
@@ -96,7 +98,7 @@ forge deploy -e development
 forge install --site <your-site>.atlassian.net --product jira
 ```
 
-Use a Forge demo site (`forge site provision`): it includes Rovo. Details and phase plan: [docs/PRD.md](docs/PRD.md). Agent evaluation script: [docs/agent-eval.md](docs/agent-eval.md). Bonus write-ups: [docs/bonus-writeups.md](docs/bonus-writeups.md).
+Use a Forge demo site (`forge site provision`): it includes Rovo. Details and phase plan: [docs/PRD.md](docs/PRD.md). Agent evaluation script: [docs/agent-eval.md](docs/agent-eval.md). Bonus write-ups: [docs/bonus-writeups.md](docs/bonus-writeups.md). Devpost text and video script: [docs/devpost.md](docs/devpost.md).
 
 ## Status
 
