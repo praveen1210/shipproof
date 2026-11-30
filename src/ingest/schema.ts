@@ -16,8 +16,8 @@ export const resultSchema = z.object({
   // Truncate instead of rejecting: CI output is messy and losing a whole run over one long trace helps nobody.
   error: z
     .string()
-    .optional()
-    .transform((e) => (e === undefined ? undefined : e.slice(0, MAX_ERROR_CHARS))),
+    .transform((e) => e.slice(0, MAX_ERROR_CHARS))
+    .optional(),
 });
 
 export const ingestSchema = z.object({
