@@ -62,7 +62,7 @@ Full walkthrough: README → "Try it in 3 minutes".
 
 - Video: https://youtu.be/b183j8s_QcA
 - Source: https://github.com/praveen1210/shipproof (MIT)
-- Marketplace: ShipProof for Jira, submitted 2026-11-29, review ticket [paste from Atlassian's email]
+- Marketplace: ShipProof for Jira, submitted 2026-11-29, review ticket [ECOHELP-191365](https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-191365)
 
 ---
 
